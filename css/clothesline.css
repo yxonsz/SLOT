@@ -1,0 +1,86 @@
+/* ============================================
+   FEATURE: 빨랫줄 보관함 (Clothesline Archive)
+   ============================================ */
+
+.clothesline-rack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #EFE7D5;
+  border: 1px solid #DFD5BE;
+  border-radius: 20px;
+  box-shadow: inset 0 3px 10px rgba(44,33,21,0.06);
+  padding: 40px 20px;
+  max-height: 800px;
+  overflow-y: auto;
+}
+
+.clothesline-row-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  overflow: visible;
+}
+
+/* SVG 이중 처짐 곡선 로프 */
+.rope-svg-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+  filter: drop-shadow(0 2.5px 2px rgba(44,33,21,0.18));
+  pointer-events: none;
+  z-index: 5; /* 로프는 핀 뒤, 배경 앞 */
+}
+
+/* 벽면 마스킹 테이프 고정점 */
+.rope-tape {
+  position: absolute;
+  top: 35px;
+  width: 30px;
+  height: 12px;
+  background: rgba(212, 195, 169, 0.75);
+  border-radius: 1px;
+  box-shadow: 0 1.5px 3px rgba(0,0,0,0.06);
+  z-index: 6;
+  pointer-events: none;
+}
+.rope-tape-left { left: 3.33%; transform: translate(-50%, -50%) rotate(-35deg); }
+.rope-tape-center { left: 50%; transform: translate(-50%, -50%) rotate(5deg); }
+.rope-tape-right { left: 96.67%; transform: translate(-50%, -50%) rotate(35deg); }
+
+/* 빨래집게 / 로프 / 봉투 레이어 순서 */
+.hang-group {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+  transform-origin: top center;
+}
+
+/* 나무 집게: 로프 위 최상단 고정 */
+.clothespin-wrapper {
+  position: relative;
+  z-index: 25; /* 항상 로프와 카드 위 */
+  margin-bottom: -16px;
+  pointer-events: auto;
+  transform: translateY(-12px);
+}
+
+/* 봉투만 호버 시 흔들리며 위로 이동 */
+.hang-envelope-card {
+  position: relative;
+  width: 140px;
+  height: 130px;
+  z-index: 10; /* 핀 뒤, 배경 앞 */
+  pointer-events: auto;
+  transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-origin: top center;
+}
+
+.hang-group:hover .hang-envelope-card {
+  transform: translateY(-6px) rotate(2.5deg);
+}

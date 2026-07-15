@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우편함에 쏟아지는 동네의 다정함</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ===== CSS: 기능별 스타일시트 ===== -->
+  <link rel="stylesheet" href="css/base.css">              <!-- 공통 토큰/배경 -->
+  <link rel="stylesheet" href="css/envelope-card.css">      <!-- 봉투 카드 공통 비주얼 -->
+  <link rel="stylesheet" href="css/clothesline.css">        <!-- 빨랫줄 보관함 -->
+  <link rel="stylesheet" href="css/mailbox-popup.css">      <!-- 몰입형 우편함 팝업 -->
+  <link rel="stylesheet" href="css/postcard-modal.css">     <!-- 엽서 상세 모달 -->
+</head>
+<body class="min-h-screen">
+
+  <!-- 상단 네비게이션 바 & 역할 시뮬레이터 -->
+  <header class="bg-[#FFFBF3] border-b border-[#E4D8BC]">
+    <div class="max-w-[1000px] mx-auto flex items-center justify-between p-4 px-8 gap-3">
+      <span class="flex items-center gap-2 font-serif text-[15.5px] font-bold">
+        <i data-lucide="mail" class="text-[#C1443C] w-4 h-4"></i>
+        우편함에 쏟아지는 동네의 다정함
+      </span>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 bg-[#ECE4D2] p-1 rounded-xl border border-[#DFD5BE]" title="로그인 상태 변화에 따라 화면 레이아웃이 변경되는 시뮬레이터입니다.">
+          <button id="sim-immigrant-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all bg-[#1E3A5C] text-white shadow-sm" onclick="setRole('immigrant')">
+            <i data-lucide="users" class="w-3 h-3"></i> 이주민 뷰
+          </button>
+          <button id="sim-native-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all text-[#6B5C48] hover:bg-black/5" onclick="setRole('native')">
+            <i data-lucide="pen-line" class="w-3 h-3"></i> 선주민 뷰
+          </button>
+        </div>
+
+        <span id="profile-chip" class="font-mono text-[11.5px] bg-[#F6EFE1] border border-[#E4D8BC] rounded-full px-3.5 py-1.5 text-[#6B5C48]">
+          망원동 · 망고스틴 (이주민)
+        </span>
+      </div>
+    </div>
+  </header>
+  <span class="airmail-stripe"></span>
+
+  <!-- 메인 워크보드 영역 -->
+  <main class="max-w-[1000px] mx-auto p-8 pb-24">
+    <p id="sub-eyebrow" class="font-mono text-xs tracking-widest text-[#6B5C48] mb-3">MAILBOX PROJECT · 망원동</p>
+
+    <!-- 이주민 뷰 대시보드 -->
+    <div id="immigrant-view" class="block">
+      <h1 class="font-serif text-4xl mb-2">안녕, 망고스틴 👋</h1>
+      <p class="text-[14.5px] text-[#6B5C48] mb-10">망원동에 온 지 12일째예요</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+        <button class="flex items-center gap-5 bg-[#FFFBF3] rounded-2xl p-6 text-left shadow-[0_10px_24px_-18px_rgba(44,33,21,0.5)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-18px_rgba(44,33,21,0.55)] w-full" onclick="openMailboxPopup()">
+          <div class="flex-shrink-0">
+            <svg width="56" height="58.8" viewBox="0 0 200 210">
+              <polygon points="100,14 188,90 178,90 100,26" fill="#B8401F" />
+              <polygon points="12,90 100,14 188,90" fill="#E2572E" />
+              <polygon points="12,90 188,90 178,98 22,98" fill="#B8401F" />
+              <rect x="22" y="94" width="156" height="106" rx="10" fill="#E2572E" />
+              <rect x="38" y="116" width="124" height="24" rx="5" fill="#9A3A1E" />
+              <rect x="30" y="150" width="140" height="46" rx="8" fill="#CB4B27" />
+              <line x1="100" y1="154" x2="100" y2="192" stroke="rgba(0,0,0,0.1)" stroke-width="2" />
+              <circle cx="146" cy="172" r="9" fill="none" stroke="#FBF6EA" stroke-width="3" />
+              <rect x="143" y="180" width="6" height="8" rx="1.5" fill="#FBF6EA" />
+            </svg>
+          </div>
+          <div class="flex-grow">
+            <span class="block font-bold text-[16.5px] mb-1">내 우편함</span>
+            <span class="block text-[12.5px] text-[#6B5C48]">나에게 배달된 다정한 마음들을 꺼내보세요</span>
+          </div>
+          <i data-lucide="chevron-right" class="text-[#6B5C48] w-[18px] h-[18px] flex-shrink-0"></i>
+        </button>
+      </div>
+
+      <p class="text-[12.5px] font-bold text-[#6B5C48] tracking-wider mb-4 flex items-center gap-1.5">
+        <i data-lucide="archive" class="w-3.5 h-3.5"></i> 내 보관함 (<span id="archive-count">0</span>통의 다정함)
+      </p>
+
+      <div id="clothesline-container" class="clothesline-rack">
+        <!-- clothesline.js가 동적으로 채웁니다 -->
+      </div>
+    </div>
+
+    <!-- 선주민 뷰 대시보드 -->
+    <div id="native-view" class="hidden">
+      <div class="bg-[#FFFBF3] border border-[#E4D8BC] rounded-2xl p-8 text-center mb-10 shadow-[0_8px_20px_rgba(44,33,21,0.04)]">
+        <h2 class="font-serif text-2xl font-bold mb-2 text-[#1E3A5C]">안녕하세요, 따뜻한 이웃님! 🏡</h2>
+        <p class="text-[14.5px] text-[#6B5C48] leading-relaxed max-w-[600px] mx-auto">
+          이곳은 망원동에 새롭게 둥지를 튼 외국인 이주민들을 격려하고 환대하는 마음을 전하는 안심 공간입니다.
+          이주민 이웃들이 겪은 작고 낯선 동네 이야기들을 찬찬히 읽어보시고, 다정한 응원의 메세지를 선물해 보세요!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 mb-12">
+        <button class="flex items-center gap-5 bg-[#FFFBF3] rounded-2xl p-8 text-left border-2 border-dashed border-[#DFD5BE] hover:border-[#1E3A5C] transition-all hover:-translate-y-0.5 w-full" onclick="openComposeModal()">
+          <span class="w-12 h-12 rounded-full bg-[#1E3A5C] text-white flex items-center justify-center flex-shrink-0">
+            <i data-lucide="pen-line" class="w-6 h-6"></i>
+          </span>
+          <div class="flex-grow">
+            <span class="block font-bold text-lg mb-1">우리 동네 이주민에게 편지 쓰기</span>
+            <span class="block text-[12.5px] text-[#6B5C48]">이주민이 쓴 일상 고민에 따뜻한 조언과 환대의 이야기를 남겨주세요.</span>
+          </div>
+          <i data-lucide="chevron-right" class="text-[#6B5C48] w-5 h-5 flex-shrink-0"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 팝업: 몰입형 우편함 (흔들림 -> 터짐 -> 카드) -->
+  <div id="mailbox-immersive-popup" class="mailbox-immersive-backdrop hidden">
+    <button class="absolute top-6 right-6 bg-white rounded-full w-11 h-11 flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer z-[110]" onclick="closeMailboxPopup()">
+      <i data-lucide="x" class="w-5 h-5 text-[#2C2115]"></i>
+    </button>
+
+    <div class="w-full max-w-[800px] flex flex-col items-center justify-center gap-[18px] relative">
+      <div id="mailbox-burst-stage" class="relative w-full max-w-[420px] h-[480px] flex items-start justify-center">
+        <button id="mailbox-main-button" class="absolute top-0 left-1/2 -translate-x-1/2 hover:scale-[1.03] transition-all" onclick="triggerMailboxBurst()">
+          <svg width="260" height="273" viewBox="0 0 200 210" id="mailbox-interactive-svg" class="mailbox-shake" style="filter: drop-shadow(0 16px 20px rgba(44,33,21,0.3))">
+            <polygon points="100,14 188,90 178,90 100,26" fill="#B8401F" />
+            <polygon points="12,90 100,14 188,90" fill="#E2572E" />
+            <polygon points="12,90 188,90 178,98 22,98" fill="#B8401F" />
+            <rect x="22" y="94" width="156" height="106" rx="10" fill="#E2572E" />
+            <rect x="38" y="116" width="124" height="24" rx="5" fill="#9A3A1E" />
+            <g id="svg-envelope-paper" transform="translate(122,104) rotate(16)">
+              <rect x="-24" y="-15" width="48" height="32" rx="3" fill="#FBF6EA" stroke="#E4D8BC" stroke-width="1.5" />
+              <line x1="-15" y1="-4" x2="12" y2="-4" stroke="#C9BA98" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="-15" y1="3" x2="8" y2="3" stroke="#C9BA98" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="-15" y1="10" x2="14" y2="10" stroke="#DCCFAF" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <rect x="30" y="150" width="140" height="46" rx="8" fill="#CB4B27" />
+            <line x1="100" y1="154" x2="100" y2="192" stroke="rgba(0,0,0,0.10)" stroke-width="2" />
+            <circle cx="146" cy="172" r="9" fill="none" stroke="#FBF6EA" stroke-width="3" />
+            <rect x="143" y="180" width="6" height="8" rx="1.5" fill="#FBF6EA" />
+            <circle cx="34" cy="102" r="2.2" fill="rgba(0,0,0,0.15)" />
+            <circle cx="166" cy="102" r="2.2" fill="rgba(0,0,0,0.15)" />
+          </svg>
+        </button>
+        <div id="mailbox-flying-envelopes" class="absolute inset-0 pointer-events-none"></div>
+      </div>
+
+      <p id="mailbox-hint-text" class="font-mono text-[15px] text-[#FFFBF3] font-bold mt-[10px] tracking-wide text-shadow">우편함을 탭해서 쏟아지는 마음을 확인해보세요</p>
+
+      <div id="mailbox-revealed-grid" class="w-full flex-col items-center hidden animate-[fade_0.5s_ease]">
+        <div id="mailbox-received-cards-field" class="flex flex-wrap justify-center gap-x-5 gap-y-9 max-w-[680px] pt-5">
+          <!-- mailbox-popup.js가 동적으로 채웁니다 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 편지 작성 (선주민) -->
+  <div id="compose-modal" class="fixed inset-0 bg-black/55 backdrop-blur-[4px] flex items-center justify-center p-6 z-[140] hidden animate-[fade_0.2s_ease]">
+    <div class="relative bg-[#FFFBF3] w-[460px] max-w-full max-h-[84vh] overflow-y-auto rounded-2xl p-10 py-8 text-left shadow-[0_30px_60px_-24px_rgba(20,15,8,0.45)]" onclick="event.stopPropagation()">
+      <button class="absolute top-4 right-4 text-[#6B5C48] hover:scale-110 transition-transform cursor-pointer" onclick="closeComposeModal()">
+        <i data-lucide="x" class="w-[18px] h-[18px]"></i>
+      </button>
+
+      <div id="compose-form-state">
+        <p class="font-mono text-[11px] tracking-widest text-[#C1443C] mb-2">WRITE A LETTER</p>
+        <h2 class="font-serif text-xl font-bold mb-1 leading-normal">오늘의 이야기를 편지에 담아보세요</h2>
+        <p class="text-xs text-[#6B5C48] mb-5">어떤 언어로 써도 괜찮아요 — 이웃에게 전할 땐 자동으로 번역돼요.</p>
+
+        <textarea id="compose-textarea" class="w-full h-40 rounded-xl border border-[#E4D9C2] p-4 font-inherit text-[14.5px] leading-relaxed resize-none bg-[#FFFDF9] focus:outline-2 focus:outline-[#1E3A5C]" placeholder="오늘 겪은 낯설고 신기했던 동네 이야기를 적어보세요... (체험용 금지어: '바보', '꺼져' 등을 입력해 보시면 AI 마음 지킵이 필터가 작동하는 것을 테스트해보실 수 있습니다!)"></textarea>
+
+        <div id="ai-stepper-box" class="mt-4 p-4 rounded-xl bg-[#FFFBF3] border border-[#E4D9C2] flex items-center gap-3 animate-pulse hidden">
+          <i data-lucide="refresh-cw" class="animate-spin text-[#1E3A5C] w-5 h-5 flex-shrink-0"></i>
+          <div class="text-sm">
+            <span id="ai-stepper-msg" class="text-[#1E3A5C] font-semibold">1단계: AI 우체부가 편지에 악의적인 내용이나 혐오 표현이 없는지 검사하는 중...</span>
+          </div>
+        </div>
+
+        <div id="compose-error-box" class="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-[#C1443C] flex items-start gap-3 hidden">
+          <i data-lucide="alert-circle" class="flex-shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+          <div class="text-sm leading-relaxed">
+            <span class="font-bold block mb-1">🚨 AI 마음 지킵이가 안전망을 가동했습니다.</span>
+            <span id="compose-error-txt">이웃에게 상처를 줄 수 있는 표현이 감지되었어요. '혐오/비하적 표현 및 비꼬는 뉘앙스'를 조율하고, 조금 더 환대하는 따뜻한 말로 바꿔서 보내볼까요?</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button id="send-letter-btn" class="inline-flex items-center gap-2 bg-[#1E3A5C] text-white font-bold px-6 py-3 rounded-full text-sm transition-colors hover:bg-[#13273E] disabled:opacity-40 disabled:cursor-not-allowed" onclick="submitNewLetter()">
+            <i data-lucide="send" class="w-[15px] h-[15px]"></i> 편지 보내기
+          </button>
+        </div>
+      </div>
+
+      <div id="compose-success-state" class="hidden text-center py-8">
+        <span class="w-14 h-14 rounded-full bg-[#1E3A5C] text-white inline-flex items-center justify-center mb-5">
+          <i data-lucide="check" class="w-[22px] h-[22px]"></i>
+        </span>
+        <p class="font-serif text-lg leading-relaxed">따뜻하고 안전한 마음이 번역되어<br>망원동 우체통으로 안심 배달되었어요!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 엽서형 편지 상세 보기 -->
+  <div id="postcard-detail-modal" class="letter-backdrop hidden" onclick="closeLetterModal()">
+    <div class="postcard-wrapper" onclick="event.stopPropagation()">
+      <button class="letter-close" onclick="closeLetterModal()">
+        <i data-lucide="x" class="w-[18px] h-[18px] text-[#444]"></i>
+      </button>
+      <div class="postcard-inner">
+        <div class="postcard-left">
+          <div class="address-section">
+            <div class="address-block">
+              <span class="address-label">To.</span>
+              <span class="address-name">망원동 망고스틴</span>
+            </div>
+            <div class="address-divider"></div>
+            <div class="address-block">
+              <span class="address-label">From.</span>
+              <span id="postcard-from-nickname" class="address-name">이웃집 토토로</span>
+            </div>
+          </div>
+          <div id="postcard-persona-badge" class="postcard-meta mt-auto">
+            <span id="postcard-persona-text">공감형 이웃</span>
+          </div>
+        </div>
+        <div class="postcard-right">
+          <p id="postcard-content-text" class="postcard-text">
+            편지 내용 공간입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JS: 기능별 스크립트 (의존 순서대로 로드) ===== -->
+  <script src="js/data.js"></script>            <!-- 공용 데이터 -->
+  <script src="js/state.js"></script>           <!-- 공용 상태 -->
+  <script src="js/role-toggle.js"></script>     <!-- 뷰 전환 -->
+  <script src="js/clothesline.js"></script>     <!-- 보관함 렌더링 -->
+  <script src="js/mailbox-popup.js"></script>   <!-- 우편함 팝업 -->
+  <script src="js/postcard-modal.js"></script>  <!-- 엽서 상세 모달 -->
+  <script src="js/compose-modal.js"></script>   <!-- 편지 작성 -->
+  <script src="js/init.js"></script>            <!-- 부트스트랩 -->
+</body>
+</html>

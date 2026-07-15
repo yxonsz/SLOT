@@ -1,0 +1,48 @@
+/* ============================================
+   BASE — 디자인 토큰 & 공통 요소
+   (색상 변수, 배경, 스크롤바, 항공우편 줄무늬)
+   ============================================ */
+
+:root {
+  --paper: #F6EFE1;
+  --paperCard: #FFFBF3;
+  --ink: #2C2115;
+  --inkSoft: #6B5C48;
+  --navy: #1E3A5C;
+  --red: #C1443C;
+  --orange: #E2572E;
+  --orangeDark: #B8401F;
+  --orangeDeep: #9A3A1E;
+  --orangeDoor: #CB4B27;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #E8DECC; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #BAAC95; border-radius: 10px; }
+
+/* 항공우편 줄무늬 (헤더 하단 / 봉투 내부 공용) */
+.airmail-stripe {
+  display: block;
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--paper) 10px 18px, var(--navy) 18px 28px, var(--paper) 28px 36px);
+}
+
+.airmail-stripe-mini {
+  height: 5px;
+  width: 100%;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--paperCard) 10px 20px, var(--navy) 20px 30px, var(--paperCard) 30px 40px);
+}
+
+/* 공용 페이드 인 */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

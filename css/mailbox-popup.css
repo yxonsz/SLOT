@@ -1,0 +1,51 @@
+/* ============================================
+   FEATURE: 몰입형 우편함 팝업 (흔들림 → 터짐 → 카드 공개)
+   ============================================ */
+
+.mailbox-immersive-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 26, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+  animation: fade 0.35s ease both;
+}
+
+/* 우편함 흔들림 애니메이션 */
+.mailbox-shake {
+  animation: shakeMail 1.9s ease-in-out infinite;
+  transform-origin: 50% 12%;
+}
+@keyframes shakeMail {
+  0%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(-6deg); }
+  16% { transform: rotate(6deg); }
+  24% { transform: rotate(-5deg); }
+  32% { transform: rotate(5deg); }
+  40% { transform: rotate(-2deg); }
+  48% { transform: rotate(2deg); }
+  56%, 100% { transform: rotate(0deg); }
+}
+
+/* 봉투 터짐 애니메이션 */
+.plain-env {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  margin-left: -36px;
+  animation: envPop 2.3s cubic-bezier(.45,0,.4,1) both;
+  animation-delay: calc(var(--i) * 220ms);
+}
+@keyframes envPop {
+  0% { transform: translate(0,0) scale(0.35) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; transform: translate(calc(var(--dx) * 0.1), calc(var(--dy) * 0.05)) scale(0.85) rotate(calc(var(--rot) * 0.3)); }
+  85% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) * 1.06)) scale(0.95) rotate(var(--rot)); opacity: 0; }
+}
